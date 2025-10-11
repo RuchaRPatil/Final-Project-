@@ -1,4 +1,4 @@
-package com.ihis.caseworker.DTO;
+package com.ihis.dto;
 
 import java.time.LocalDate;
 
@@ -9,7 +9,7 @@ public class CaseworkerResponseDto
 
 {
 	
-	private String fname;
+	private String fullName;
 
 	private Long mobNo;
 
@@ -26,5 +26,6 @@ public class CaseworkerResponseDto
 	private String ssn;
 
 	private String status;
-
+	
+	private String password;
 }

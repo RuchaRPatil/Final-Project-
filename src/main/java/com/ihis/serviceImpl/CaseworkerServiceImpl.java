@@ -1,17 +1,17 @@
-package com.ihis.caseworker.service;
+package com.ihis.serviceImpl;
 
 import java.util.List;
+import java.util.Optional;
 
 import javax.persistence.EntityNotFoundException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.google.common.base.Optional;
-import com.ihis.caseworker.DTO.CaseworkerRequestDto;
-import com.ihis.caseworker.DTO.CaseworkerResponseDto;
-import com.ihis.caseworker.model.Caseworker;
-import com.ihis.caseworker.repository.CaseworkerRepository;
+import com.ihis.login.LoginFormRequestDto;
+import com.ihis.models.Caseworker;
+import com.ihis.repository.CaseworkerRepository;
+import com.ihis.service.CaseworkerService;
 
 @Service
 public class CaseworkerServiceImpl implements CaseworkerService{
@@ -33,10 +33,11 @@ public class CaseworkerServiceImpl implements CaseworkerService{
 		
 		return workerInfo;
 	}
-	
 	@Override
-	public List<Caseworker> getallWorkers() {
-		return 	caseworkerRepository.findAll();
+	public List<Caseworker> getAllCaseworkers() 
+	{
+	 return	caseworkerRepository.findAll();
+		
 		
 	}
 	
@@ -150,6 +151,25 @@ public class CaseworkerServiceImpl implements CaseworkerService{
 		
 		
 	}
+
+//	@Override
+//	public String loginPage(LoginFormRequestDto loginFormRequestDto) {
+//		
+//		Optional<Caseworker> findByEmail = caseworkerRepository.findByEmail(loginFormRequestDto.getEmail());
+//        if (findByEmail.isPresent()) {
+//        	Caseworker caseworker = findByEmail.get();
+//        	if(caseworker.getPassword().equals(loginFormRequestDto.getPassword()))
+//        	{
+//        		return "Login Successful";
+//        	}
+//        	         
+//        }else
+//        {
+//            return "Login Failed";
+//        }
+//        return "Invalid credentials";
+//    }
+//	
 	
 }
 	

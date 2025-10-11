@@ -1,4 +1,4 @@
-package com.ihis.caseworker.DTO;
+package com.ihis.dto;
 
 import java.time.LocalDate;
 
@@ -24,7 +24,7 @@ public class CaseworkerRequestDto
 	@NotBlank(message = "Full name is required")
 	@Size(min = 2, max = 30, message = "Full name must be between 2 and 30 characters")
 	@Column(name="Full_Name")
-		private String fname;
+		private String fullName;
 	
 	@Column(unique = true, name="Mobile_No")
 	@Size(min = 10, max = 10, message = "Mobile number must be exactly 10 digits")

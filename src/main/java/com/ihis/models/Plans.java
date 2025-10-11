@@ -1,4 +1,4 @@
-package com.ihis.plans.model;
+package com.ihis.models;
 
 import java.time.LocalDate;
 

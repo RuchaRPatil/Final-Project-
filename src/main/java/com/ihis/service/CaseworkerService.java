@@ -1,10 +1,10 @@
-package com.ihis.caseworker.service;
+package com.ihis.service;
 
 import java.util.List;
 
-import com.ihis.caseworker.DTO.CaseworkerRequestDto;
-import com.ihis.caseworker.DTO.CaseworkerResponseDto;
-import com.ihis.caseworker.model.Caseworker;
+import com.ihis.login.LoginFormRequestDto;
+import com.ihis.models.Caseworker;
+
 
 public interface CaseworkerService {
 
@@ -12,7 +12,7 @@ public interface CaseworkerService {
 
 	Caseworker getWorker(int id);
 
-	List<Caseworker> getallWorkers();
+	
 
 	Caseworker updateWorkerInfo(int id, Caseworker caseworker);
 
@@ -21,6 +21,10 @@ public interface CaseworkerService {
 	Caseworker deleteById(int id);
 
 	String softDeleteStatus(int id, String status);
+
+	List<Caseworker> getAllCaseworkers();
+
+	//String loginPage(LoginFormRequestDto loginFormRequestDto);
 
 //	Caseworker editCaseWorker(int id, Caseworker caseworker);
 

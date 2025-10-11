@@ -1,5 +1,6 @@
-package com.ihis.caseworker.model;
+package com.ihis.models;
 
+import java.math.BigInteger;
 import java.time.LocalDate;
 
 import javax.persistence.Column;
@@ -31,7 +32,7 @@ public class Caseworker
 	@Column(name="Caseworker_Id")
 	private Integer cid;
 	@Column(name="Full_Name")
-	private String fname;
+	private String fullName;
 	
 	@Column(unique = true, name="Mobile_No")
 	private Long mobNo;

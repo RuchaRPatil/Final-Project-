@@ -1,6 +1,10 @@
-package com.ihis.plans.rest;
+package com.ihis.rest;
 
-import org.modelmapper.ModelMapper;
+
+
+
+import java.util.List;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,12 +19,9 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import com.ihis.caseworker.service.CaseworkerService;
-import com.ihis.plans.DTO.PlanRequestDto;
-import com.ihis.plans.DTO.PlanResponseDto;
-import com.ihis.plans.model.Plans;
-import com.ihis.plans.service.PlanService;
+import com.ihis.dto.PlanRequestDto;
+import com.ihis.dto.PlanResponseDto;
+import com.ihis.models.Plans;
 import com.ihis.resourse.IhisResource;
 
 @RestController
@@ -47,6 +48,20 @@ public class PlanController
 		 
 		 return new ResponseEntity<PlanResponseDto>(savedplan, HttpStatus.CREATED);
 	}
+	
+	//Get all Plans
+	@GetMapping
+	public ResponseEntity<List<PlanResponseDto>> getAllPlans()
+	{
+		 List<PlanResponseDto> planList = ihisResource.getAllPlans();
+		 if(planList != null)
+		 {
+			 return new ResponseEntity<List<PlanResponseDto>>(planList, HttpStatus.OK);
+		 }
+		 return new ResponseEntity<List<PlanResponseDto>>(HttpStatus.NO_CONTENT);
+	}
+	
+	
 	
 	//GET by Id
 	@GetMapping("/{id}")
@@ -101,7 +116,7 @@ public class PlanController
 		public ResponseEntity<PlanResponseDto> updatedPlan(@PathVariable int id, @RequestBody PlanRequestDto planRequestDto)
 		{
 			log.info("Update a plan detail ");
-			 Plans updatedPlan =  ihisResource.updatePlan(id, planRequestDto);
+			 com.ihis.models.Plans updatedPlan =  ihisResource.updatePlan(id, planRequestDto);
 			 
 			 if(updatedPlan != null)
 			 {

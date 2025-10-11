@@ -1,12 +1,16 @@
-package com.ihis.plans.service;
+package com.ihis.serviceImpl;
+
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.ihis.plans.DTO.PlanRequestDto;
-import com.ihis.plans.DTO.PlanResponseDto;
-import com.ihis.plans.model.Plans;
-import com.ihis.plans.repository.PlanRepository;
+import com.ihis.dto.PlanRequestDto;
+import com.ihis.dto.PlanResponseDto;
+import com.ihis.models.Plans;
+import com.ihis.repository.PlanRepository;
+import com.ihis.service.PlanService;
+
 
 @Service
 public class PlanServiceImpl implements PlanService
@@ -73,6 +77,12 @@ public class PlanServiceImpl implements PlanService
 			return planRepository.save(savedPlans);
 		}
 		return null;
+	}
+
+
+	@Override
+	public List<Plans> getAllPlans() {
+		return planRepository.findAll();
 	}
 	
 }

@@ -1,8 +1,11 @@
-package com.ihis.plans.service;
+package com.ihis.service;
 
-import com.ihis.plans.DTO.PlanRequestDto;
-import com.ihis.plans.DTO.PlanResponseDto;
-import com.ihis.plans.model.Plans;
+import java.util.List;
+
+import com.ihis.dto.PlanRequestDto;
+import com.ihis.dto.PlanResponseDto;
+import com.ihis.models.Plans;
+
 
 public interface PlanService 
 {
@@ -16,6 +19,8 @@ public interface PlanService
 	Plans editPlan(int id, Plans plans);
 
 	Plans updatePlan(int id, PlanRequestDto planRequestDto);
+
+	List<Plans> getAllPlans();
 
 	
 	

@@ -1,6 +1,12 @@
-package com.ihis.caseworker.rest;
+package com.ihis.rest;
 
-import java.awt.List;
+
+
+
+
+import java.util.List;
+
+import javax.validation.Valid;
 
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
@@ -19,10 +25,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.ihis.caseworker.DTO.CaseworkerRequestDto;
-import com.ihis.caseworker.DTO.CaseworkerResponseDto;
-import com.ihis.caseworker.model.Caseworker;
-import com.ihis.caseworker.service.CaseworkerService;
+import com.ihis.dto.CaseworkerRequestDto;
+import com.ihis.dto.CaseworkerResponseDto;
+import com.ihis.login.LoginFormRequestDto;
+import com.ihis.models.Caseworker;
 import com.ihis.resourse.IhisResource;
 
 import lombok.extern.slf4j.Slf4j;
@@ -57,15 +63,19 @@ public class CaseworkerController
 		return new ResponseEntity<CaseworkerResponseDto>( HttpStatus.CREATED);
 	}
 	
-//	//Get All Workers List
-	//@GetMapping
-	
-//	public ResponseEntity<java.util.List<CaseworkerResponseDto>> getWorkers()
-//	{
-//		 java.util.List<CaseworkerResponseDto> workerList = ihisresourse.getallWorkers();
-//		 return new ResponseEntity<java.util.List<CaseworkerResponseDto>>(workerList, HttpStatus.OK);
-//		 
-//	}
+	//Get All Workers List
+	@GetMapping
+	public ResponseEntity<List<CaseworkerResponseDto>> getAllWorkers()
+	{
+		List<CaseworkerResponseDto> workersInfo = ihisresourse.getAllWorkers();
+		if(workersInfo != null)
+		{
+			return new ResponseEntity<List<CaseworkerResponseDto>>(workersInfo, HttpStatus.OK);
+		}
+		
+		return new ResponseEntity<List<CaseworkerResponseDto>>(HttpStatus.NO_CONTENT);
+
+	}
 	
 	//Get Worker by Id
 	@GetMapping ( "/{id}")
@@ -121,14 +131,26 @@ public class CaseworkerController
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Caseworker> deleteCaseworker(@PathVariable int id)
 		{
+		log.info("Deleting a Caseworker by id");
 		  Caseworker deletedCaseworker =	ihisresourse.deleteById(id);
 		  
 		  if(deletedCaseworker != null)
 		  {
 			  return new ResponseEntity<Caseworker>( deletedCaseworker, HttpStatus.OK);
 		  }
+		  log.info("Deleted a Caseworker by id");
+
 			return new ResponseEntity<Caseworker>(HttpStatus.OK);
 			
 		}
+	
+//	@PostMapping("/login")
+//	public ResponseEntity<String> loginpage(@Valid @RequestBody LoginFormRequestDto loginFormRequestDto)
+//	{
+//		log.info("Login Process in caseController layer...");
+//		String loginPage =  ihisresourse.loginPage(loginFormRequestDto);
+//		log.info("LOgin Done...");
+//		return new ResponseEntity<String>(loginPage, HttpStatus.OK);
+//	}
 
 }

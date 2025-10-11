@@ -1,4 +1,4 @@
-package com.ihis.plans.DTO;
+package com.ihis.dto;
 
 import java.time.LocalDate;
 

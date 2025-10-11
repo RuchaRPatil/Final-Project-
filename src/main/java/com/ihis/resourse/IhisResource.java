@@ -1,6 +1,9 @@
 package com.ihis.resourse;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import javax.validation.Valid;
 
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
@@ -12,15 +15,16 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-import com.ihis.caseworker.DTO.CaseworkerRequestDto;
-import com.ihis.caseworker.DTO.CaseworkerResponseDto;
-import com.ihis.caseworker.model.Caseworker;
-import com.ihis.caseworker.repository.CaseworkerRepository;
-import com.ihis.caseworker.service.CaseworkerService;
-import com.ihis.plans.DTO.PlanRequestDto;
-import com.ihis.plans.DTO.PlanResponseDto;
-import com.ihis.plans.model.Plans;
-import com.ihis.plans.service.PlanService;
+import com.ihis.dto.CaseworkerRequestDto;
+import com.ihis.dto.CaseworkerResponseDto;
+import com.ihis.dto.PlanRequestDto;
+import com.ihis.dto.PlanResponseDto;
+import com.ihis.login.LoginFormRequestDto;
+import com.ihis.models.Caseworker;
+import com.ihis.models.Plans;
+import com.ihis.service.CaseworkerService;
+import com.ihis.service.PlanService;
+
 
 
 
@@ -148,6 +152,50 @@ public class IhisResource {
 		 
 		return updatedPlanInfo;
 	}
+
+
+
+	public List<CaseworkerResponseDto> getAllWorkers() {
+	List<Caseworker> listOfWorker =	caseworkerService.getAllCaseworkers();
+	List<CaseworkerResponseDto> caseworkerResponseDtos = new ArrayList<CaseworkerResponseDto>();
+	
+	for(Caseworker caseworker :listOfWorker)
+	{
+		CaseworkerResponseDto map = modelMapper.map(caseworker, CaseworkerResponseDto.class);
+		caseworkerResponseDtos.add(map);
+	}
+		return caseworkerResponseDtos;
+	}
+
+
+
+	public List<PlanResponseDto> getAllPlans() {
+		List<Plans> allPlanList = planService.getAllPlans();
+		List<PlanResponseDto> planResponseDtos = new ArrayList<PlanResponseDto>();
+		
+		for(Plans plans : allPlanList)
+		{
+			PlanResponseDto map = modelMapper.map(plans, PlanResponseDto.class);	
+			planResponseDtos.add(map);
+			
+			
+		}
+		
+		return planResponseDtos;
+	}
+
+
+//
+//	public String loginPage(@Valid LoginFormRequestDto loginFormRequestDto) {
+//		return  caseworkerService.loginPage(loginFormRequestDto);
+//		
+//	}
+
+
+
+
+
+	
 
 
 
